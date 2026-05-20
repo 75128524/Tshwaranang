@@ -1,0 +1,115 @@
+// Professionals Data
+const lawyers = [
+  { name: "Adv. Thabo Molefhe", specialisation: "Contract Law, Dispute Resolution", location: "Francistown", experience: "12 years", image: "images/lawyer1", fee: "P 1,500 - P 5,000" },
+  { name: "Adv. Keitumetse Ndlovu", specialisation: "FIFA Regulations, Image Rights", location: "Francistown", experience: "8 years", image: "images/lawyer1", fee: "P 1,200 - P 4,000" },
+  { name: "Adv. Mpho Radipotsane", specialisation: "Transfer Law, Contracts", location: "Francistown", experience: "10 years", image: "images/lawyer1", fee: "P 1,500 - P 4,500" }
+];
+
+const agents = [
+  { name: "Mpho Sebego", agency: "Sebego Sports Management", location: "Francistown", players: "25+", image: "images/agent1", fee: "10% of contract" },
+  { name: "Tshepo Masire", agency: "Masire Football Agency", location: "Francistown", players: "18+", image: "images/agent1", fee: "8-12% of contract" },
+  { name: "Boitumelo Kenny", agency: "Kenny Sports Group", location: "Francistown", players: "30+", image: "images/agent1", fee: "10% of contract" }
+];
+
+const scouts = [
+  { name: "Karabo Letsholo", region: "Southern Africa", specialisation: "Youth Talent", location: "Francistown", image: "images/scout1", fee: "P 800 - P 2,000" },
+  { name: "Otsile Mogorosi", region: "Botswana & SA", specialisation: "Professional Level", location: "Francistown", image: "images/scout1", fee: "P 1,000 - P 2,500" },
+  { name: "Tumisang Moloi", region: "Africa-wide", specialisation: "Goalkeepers", location: "Francistown", image: "images/scout1", fee: "P 1,200 - P 3,000" }
+];
+
+// Render functions
+function renderLawyers(filter = "") {
+  const container = document.getElementById('lawyersGrid');
+  if (!container) return;
+  const filtered = lawyers.filter(l => l.name.toLowerCase().includes(filter.toLowerCase()) || l.specialisation.toLowerCase().includes(filter.toLowerCase()));
+  container.innerHTML = filtered.map(l => `
+    <div class="service-card">
+      <img src="${l.image}" alt="${l.name}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+      <strong>${l.name}</strong>
+      <p>⚖️ ${l.specialisation}</p>
+      <p>📍 ${l.location}</p>
+      <p>⭐ ${l.experience} experience</p>
+      <div class="price-tag">${l.fee}</div>
+      <a href="contact.html" class="btn-small" style="margin-top:10px;">Consult →</a>
+    </div>
+  `).join('');
+}
+
+function renderAgents(filter = "") {
+  const container = document.getElementById('agentsGrid');
+  if (!container) return;
+  const filtered = agents.filter(a => a.name.toLowerCase().includes(filter.toLowerCase()) || a.agency.toLowerCase().includes(filter.toLowerCase()));
+  container.innerHTML = filtered.map(a => `
+    <div class="service-card">
+      <img src="${a.image}" alt="${a.name}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+      <strong>${a.name}</strong>
+      <p>🤝 ${a.agency}</p>
+      <p>📍 ${a.location}</p>
+      <p>⭐ ${a.players}+ players represented</p>
+      <div class="price-tag">${a.fee}</div>
+      <a href="contact.html" class="btn-small" style="margin-top:10px;">Hire Agent →</a>
+    </div>
+  `).join('');
+}
+
+function renderScouts(filter = "") {
+  const container = document.getElementById('scoutsGrid');
+  if (!container) return;
+  const filtered = scouts.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.region.toLowerCase().includes(filter.toLowerCase()));
+  container.innerHTML = filtered.map(s => `
+    <div class="service-card">
+      <img src="${s.image}" alt="${s.name}" style="width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:15px;">
+      <strong>${s.name}</strong>
+      <p>🔍 ${s.specialisation}</p>
+      <p>📍 ${s.region}</p>
+      <div class="price-tag">${s.fee}</div>
+      <a href="contact.html" class="btn-small" style="margin-top:10px;">Hire Scout →</a>
+    </div>
+  `).join('');
+}
+
+// Contact Form
+function setupContactForm() {
+  const form = document.getElementById('feedbackForm');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (form.checkValidity()) {
+      document.getElementById('formFeedbackMsg').innerHTML = '✓ Thank you! We will contact you soon.';
+      document.getElementById('formFeedbackMsg').style.color = '#00b894';
+      form.reset();
+      setTimeout(() => document.getElementById('formFeedbackMsg').innerHTML = '', 5000);
+    } else {
+      form.reportValidity();
+    }
+  });
+}
+
+// Search Listeners
+function setupSearch() {
+  const searchLawyer = document.getElementById('searchLawyer');
+  const searchAgent = document.getElementById('searchAgent');
+  const searchScout = document.getElementById('searchScout');
+  if (searchLawyer) searchLawyer.addEventListener('input', e => renderLawyers(e.target.value));
+  if (searchAgent) searchAgent.addEventListener('input', e => renderAgents(e.target.value));
+  if (searchScout) searchScout.addEventListener('input', e => renderScouts(e.target.value));
+}
+
+// Active Nav Link
+function setActiveNavLink() {
+  const current = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.getAttribute('href') === current) link.classList.add('active');
+    else link.classList.remove('active');
+  });
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  setActiveNavLink();
+  setupContactForm();
+  setupSearch();
+  renderLawyers();
+  renderAgents();
+  renderScouts();
+});
